@@ -1,10 +1,10 @@
-# Fortran Based NRM tools
+#  Hadeeul NRM Tools
 
 A fast, lightweight Fortran utility for animal breeding and quantitative genetics that constructs the **Numerator Relationship Matrix ($\mathbf{A}$)** and its **Sparse Inverse ($\mathbf{A}^{-1}$)** from pedigree records using **Henderson’s Rules** (ignoring inbreeding in Mendelian sampling variance).
 
 ---
 
-## Key Features
+##  Key Features
 
 - **High-Speed Alphanumeric ID Hashing ($O(1)$ Lookup):**
   Implements a custom open-addressing hash table with linear probing (`compute_hash`, `insert_into_hash`, `search_in_hash`) to map complex string-based animal, sire, and dam IDs (up to 40 characters) into sequential integer indices without slow linear searches—enabling rapid processing of massive livestock pedigrees.
@@ -19,31 +19,34 @@ A fast, lightweight Fortran utility for animal breeding and quantitative genetic
   Detects both forward (`/`) and backward (`\`) path separators to automatically save all generated output files in the exact same directory as the input pedigree CSV.
 
 ---
-## Performance Benchmark
+
+##  Performance Benchmark
 
 Tested on a large-scale livestock pedigree dataset to evaluate real-world throughput and memory efficiency on consumer hardware:
 
 - **Dataset Size:** 180,000 animals
-- **Total Execution Time:** **133.566 seconds** (~2 minutes 13 seconds, including ID hashing, Henderson triplet generation, external PowerShell sorting, and duplicate merging)
+- **Total Execution Time:** **182.876 seconds** (~3 minutes 3 seconds, including ID hashing, Henderson triplet generation, external PowerShell sorting, and duplicate merging)
 - **Test Environment:**
   - **System:** Personal Laptop
   - **Processor:** AMD Ryzen 5 (7000 Series)
   - **Memory:** 16 GB RAM
   - **OS:** Windows
 
-## Prerequisites
+---
+
+##  Prerequisites
 
 - **Fortran Compiler:** `gfortran` (GCC) or Intel `ifx`/`ifort` supporting Fortran 2008 (`execute_command_line` and `newunit`).
 - **Operating System:** Windows (uses PowerShell `Sort-Object` to sort intermediate triplets externally).
 
 ---
 
-## Compilation & Usage
+##  Compilation & Usage
 
 ### 1. Compile the Program
 Using `gfortran`:
 ```bash
-gfortran -O3 hadeeul_nrm_tools.f90 -o hadeeul_nrm_tools.exe
+gfortran -O3 source_code.f95 -o hadeeul_nrm_tools.exe
 ```
 
 ### 2. Run the Executable
@@ -59,7 +62,7 @@ Enter pedigree CSV path:
 
 ---
 
-## Input File Format
+##  Input File Format
 
 The input file must be a **CSV file with a header row** and three columns ordered as `Animal,Sire,Dam`.
 - Pedigree records **must be sorted chronologically** (parents must appear before their progeny).
@@ -77,7 +80,7 @@ A5,A3,A4
 
 ---
 
-## Output Files
+##  Output Files
 
 All generated files are placed in the same folder as the input CSV:
 
@@ -90,7 +93,7 @@ All generated files are placed in the same folder as the input CSV:
 
 ---
 
-## Methodology Overview
+##  Methodology Overview
 
 For each animal $i$ with sire $s$ and dam $d$, the inverse Mendelian sampling variance $\alpha_i$ is computed as:
 
@@ -107,7 +110,7 @@ Using $\alpha_i$, contributions are added to $\mathbf{A}^{-1}$:
 
 ---
 
-## Notes & Limitations
+##  Notes & Limitations
 
 - **Pedigree Ordering:** Ensure ancestors always precede offspring in the input CSV; otherwise, dense $\mathbf{A}$ calculations will reference uninitialized rows.
 - **Inbreeding:** Mendelian sampling variances assume non-inbred parents ($F_s = F_d = 0$).
@@ -115,10 +118,14 @@ Using $\alpha_i$, contributions are added to $\mathbf{A}^{-1}$:
 
 ---
 
-## Author
+##  Author
 
 **Hadeeul Islam**  
-undergrad student of Faculty of Animal Husbandry  
+Department of Animal Breeding and Genetics, Faculty of Animal Husbandry  
 Bangladesh Agricultural University (BAU), Mymensingh, Bangladesh
 
 ---
+
+##  License
+
+This project is open-source and available under the [MIT License](LICENSE).
