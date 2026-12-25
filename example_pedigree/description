@@ -1,1 +1,1 @@
-
+Includes two pedigree datasets: a 20-animal sample for basic testing and a large-scale pedigree containing 180,000 animals for evaluating computational performance and scalability. Both contain animal, sire, and dam identification records.
