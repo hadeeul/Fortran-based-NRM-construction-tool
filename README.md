@@ -121,7 +121,7 @@ Using $\alpha_i$, contributions are added to $\mathbf{A}^{-1}$:
 ##  Author
 
 **Hadeeul Islam**  
-Department of Animal Breeding and Genetics, Faculty of Animal Husbandry  
+undergrad student of Faculty of Animal Husbandry  
 Bangladesh Agricultural University (BAU), Mymensingh, Bangladesh
 
 ---
