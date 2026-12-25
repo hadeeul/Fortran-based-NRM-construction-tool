@@ -1,1 +1,8 @@
-Includes two pedigree datasets: a 20-animal sample for basic testing and a large-scale pedigree containing 180,000 animals for evaluating computational performance and scalability. Both contain animal, sire, and dam identification records.
+## Example Pedigree Datasets
+
+This directory contains two pedigree datasets:
+
+- `sample_pedigree_20_animals.csv` — A small dataset for testing NRM and A⁻¹ construction.
+- `pedigree_180k.csv` — A large-scale dataset containing 180,000 animals, used for performance evaluation and scalability testing.
+
+Both datasets include Animal, Sire, and Dam identification records.
