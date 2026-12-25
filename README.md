@@ -24,7 +24,7 @@ A fast, lightweight Fortran utility for animal breeding and quantitative genetic
 Tested on a large-scale livestock pedigree dataset to evaluate real-world throughput and memory efficiency on consumer hardware:
 
 - **Dataset Size:** 180,000 animals
-- **Total Execution Time:** **182.876 seconds** (~3 minutes 3 seconds, including ID hashing, Henderson triplet generation, external PowerShell sorting, and duplicate merging)
+- **Total Execution Time:** **133.566 seconds** (~2 minutes 13 seconds, including ID hashing, Henderson triplet generation, external PowerShell sorting, and duplicate merging)
 - **Test Environment:**
   - **System:** Personal Laptop
   - **Processor:** AMD Ryzen 5 (7000 Series)
