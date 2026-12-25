@@ -1,4 +1,4 @@
-#  Hadeeul NRM Tools
+#  fortran based NRM Tools
 
 A fast, lightweight Fortran utility for animal breeding and quantitative genetics that constructs the **Numerator Relationship Matrix ($\mathbf{A}$)** and its **Sparse Inverse ($\mathbf{A}^{-1}$)** from pedigree records using **Henderson’s Rules** (ignoring inbreeding in Mendelian sampling variance).
 
